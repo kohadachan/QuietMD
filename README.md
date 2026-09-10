@@ -67,6 +67,8 @@ Install the Rust toolchain and Windows SDK, then run:
 
 The build cache stays inside `.cargo-home`, and the release executable is written to `dist\QuietMD.exe`.
 
+The executable embeds a Common Controls v6 manifest so native dialogs use Windows visual styles. Per-monitor DPI awareness is configured at startup.
+
 ## License
 
 QuietMD is available under the [MIT License](LICENSE).
