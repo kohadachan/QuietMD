@@ -10,7 +10,13 @@ if (-not (Test-Path -LiteralPath $rustLinker)) {
 }
 
 $env:CARGO_HOME = $projectCargoCache
-$env:RUSTFLAGS = "-C linker=$rustLinker"
+# Encoded arguments preserve spaces in paths. Remapping keeps local build paths out of the executable.
+$env:CARGO_ENCODED_RUSTFLAGS = @(
+    '-C', "linker=$rustLinker",
+    '--remap-path-prefix', "$projectRoot=/quietmd",
+    '--remap-path-prefix', "$($projectRoot.Replace('\', '/'))=/quietmd",
+    '--remap-path-prefix', "$rustSysroot=/toolchain"
+) -join [char]31
 
 & cargo build --release --locked
 if ($LASTEXITCODE -ne 0) {

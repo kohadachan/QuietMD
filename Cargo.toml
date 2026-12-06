@@ -1,6 +1,6 @@
 [package]
 name = "quietmd"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A minimal, read-only native Markdown viewer for Windows"
 license = "MIT"
